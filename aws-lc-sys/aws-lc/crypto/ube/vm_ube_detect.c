@@ -108,6 +108,19 @@ int CRYPTO_get_vm_ube_supported(void) {
   return 1;
 }
 
+#elif defined(OPENSSL_FLUXOS)
+
+// The host can copy a VM, and nothing tells the program about it. Report that
+// detection is unavailable, so that state is randomized for each request.
+int CRYPTO_get_vm_ube_generation(uint32_t *vm_ube_generation_number) {
+  *vm_ube_generation_number = 0;
+  return 0;
+}
+
+int CRYPTO_get_vm_ube_active(void) { return 0; }
+
+int CRYPTO_get_vm_ube_supported(void) { return 0; }
+
 #else  // !defined(OPENSSL_LINUX)
 
 int CRYPTO_get_vm_ube_generation(uint32_t *vm_ube_generation_number) {
