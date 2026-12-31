@@ -23,7 +23,7 @@ cmake = "0.1.54"
 dunce = "1.0.5"
 pkg-config = "0.3.31"
 regex = "1.11.1"
-untrusted = "0.7.1"
+untrusted = "0.9.0"
 zeroize = "1.8.1"
 
 # The dependencies below do not affect our MSRV. They are only used as
