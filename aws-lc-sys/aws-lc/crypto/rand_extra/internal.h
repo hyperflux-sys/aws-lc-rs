@@ -13,6 +13,7 @@
 #elif defined(OPENSSL_MACOS) || defined(OPENSSL_OPENBSD) || \
     defined(OPENSSL_FREEBSD)  || defined(OPENSSL_NETBSD) || \
     defined(OPENSSL_SOLARIS) || defined(OPENSSL_WASM) || \
+    defined(OPENSSL_FLUXOS) || \
     (defined(OPENSSL_LINUX) && !defined(HAVE_LINUX_RANDOM_H))
 #define OPENSSL_RAND_GETENTROPY
 // OPENSSL_APPLE is always defined when OPENSSL_MACOS is defined, so this

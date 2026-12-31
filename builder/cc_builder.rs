@@ -48,9 +48,25 @@ pub(crate) struct CcBuilder {
 
 use std::fs;
 
+/// They need files, sockets or a terminal, which C code does not have on FluxOS.
+const NOT_ON_FLUXOS: &[&str] = &[
+    "crypto/bio/bio_addr.c",
+    "crypto/bio/connect.c",
+    "crypto/bio/dgram.c",
+    "crypto/bio/fd.c",
+    "crypto/bio/file.c",
+    "crypto/bio/socket.c",
+    "crypto/bio/socket_helper.c",
+    "crypto/console/console.c",
+    "crypto/x509/by_dir.c",
+];
+
 fn identify_sources() -> Vec<&'static str> {
     let mut source_files: Vec<&'static str> = vec![];
     source_files.append(&mut Vec::from(universal::CRYPTO_LIBRARY));
+    if target_os() == "fluxos" {
+        source_files.retain(|source| !NOT_ON_FLUXOS.contains(source));
+    }
     let mut target_specific_source_found = true;
     if target_os() == "windows" {
         if target_arch() == "x86_64" {

@@ -7,7 +7,8 @@
 #include <openssl/target.h>
 
 #if !defined(OPENSSL_NO_ASM) &&				\
-    (defined(OPENSSL_LINUX) || defined(OPENSSL_APPLE))
+    (defined(OPENSSL_LINUX) || defined(OPENSSL_APPLE) || \
+     defined(OPENSSL_FLUXOS))
 
 #if defined(OPENSSL_AARCH64)
 #include "mldsa/native/aarch64/meta.h"

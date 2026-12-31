@@ -8,7 +8,8 @@
 
 // For now, we only include an AArch64 backend, used on Linux and MacOS systems
 #if !defined(OPENSSL_NO_ASM) &&				\
-    (defined(OPENSSL_LINUX) || defined(OPENSSL_APPLE))
+    (defined(OPENSSL_LINUX) || defined(OPENSSL_APPLE) || \
+     defined(OPENSSL_FLUXOS))
 
 #if defined(OPENSSL_AARCH64)
 #include "mlkem/native/aarch64/meta.h"

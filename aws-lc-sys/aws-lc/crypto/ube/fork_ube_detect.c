@@ -25,7 +25,8 @@
   // (enables __BSD_VISIBLE). Without the below line, <sys/mman.h> cannot be
   // imported (it requires __BSD_VISIBLE).
   #undef _POSIX_C_SOURCE
-#elif defined(OPENSSL_WINDOWS) || defined(OPENSSL_TRUSTY)
+#elif defined(OPENSSL_WINDOWS) || defined(OPENSSL_TRUSTY) || \
+    defined(OPENSSL_FLUXOS)
   #define AWSLC_PLATFORM_DOES_NOT_FORK
 #endif
 

@@ -19,7 +19,11 @@ extern "C" {
 
 OPENSSL_EXPORT int x86_64_assembly_implementation_FOR_TESTING(void);
 
+// The assembly for SHA-256 keeps data below the stack pointer. FluxOS handles
+// interrupts on the stack of the code that they interrupt, so they can overwrite
+// this data.
 #if !defined(OPENSSL_NO_ASM) && defined(OPENSSL_X86_64) && \
+    !defined(OPENSSL_FLUXOS) && \
     !defined(MY_ASSEMBLER_IS_TOO_OLD_FOR_AVX) && !defined(AWSLC_FIPS)
 #define AES_CBC_HMAC_SHA_STITCH
 // TLS1_1_VERSION is also defined in ssl.h.

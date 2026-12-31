@@ -1174,6 +1174,11 @@ fn should_build_jitter_entropy() -> bool {
         if target_arch().starts_with("wasm") {
             return false;
         }
+        // It needs more of the C library than FluxOS has. Random numbers come
+        // from `getentropy`.
+        if target_os() == "fluxos" {
+            return false;
+        }
         // The current FIPS branch does not include jitter entropy.
         if is_fips_build() {
             return true;
