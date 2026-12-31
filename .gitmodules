@@ -1,8 +1,6 @@
-[submodule "aws-lc-sys/aws-lc"]
-	path = aws-lc-sys/aws-lc
-	url = https://github.com/aws/aws-lc.git
-	branch = main
 [submodule "aws-lc-fips-sys/aws-lc"]
 	path = aws-lc-fips-sys/aws-lc
 	url = https://github.com/aws/aws-lc.git
 	branch = fips-2025-09-12-lts
+	# Not used on FluxOS. Without this, Cargo downloads it for every program.
+	update = none
