@@ -108,8 +108,6 @@
 #define OPENSSL_NO_SOCK
 #define OPENSSL_NO_TTY
 #define OPENSSL_NO_POSIX_IO
-// FluxOS does not run functions that are registered to run before |main|.
-#define BORINGSSL_NO_STATIC_INITIALIZER
 #endif
 
 #if defined(_WIN32)
